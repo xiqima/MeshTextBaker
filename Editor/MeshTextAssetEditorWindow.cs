@@ -119,6 +119,18 @@ namespace MeshTextBaker.Editor
             window.Show();
         }
 
+#if UNITY_6000_0_OR_NEWER
+        // Unity 6 removed the int (InstanceID) overload of [OnOpenAsset]; the callback now
+        // receives a UnityEngine.EntityId. Resolve it through EditorUtility.EntityIdToObject.
+        [OnOpenAsset]
+        private static bool OnOpenAsset(UnityEngine.EntityId entityId, int line)
+        {
+            var asset = EditorUtility.EntityIdToObject(entityId) as MeshTextAsset;
+            if (asset == null) return false;
+            ShowWindow(asset);
+            return true;
+        }
+#else
         [OnOpenAsset]
         private static bool OnOpenAsset(int instanceId, int line)
         {
@@ -127,6 +139,7 @@ namespace MeshTextBaker.Editor
             ShowWindow(asset);
             return true;
         }
+#endif
 
         private void OnEnable()
         {
