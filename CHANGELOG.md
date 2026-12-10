@@ -1,5 +1,10 @@
 # Changelog — MeshTextBaker
 
+## 1.0.2
+* Updated OnOpenAsset method to support Unity 6's EntityId.
+
+
+
 ## 1.0.1
 
 * UV Editor: rotated corner handles follow the cursor instead of the zone's local axes.
